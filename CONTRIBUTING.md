@@ -70,7 +70,7 @@ This template is integrated with ESLint, Prettier, and SwiftLint. Using these to
 ### Updating the iOS SDK
 
 Run the **Update iOS SDK** workflow with the published Transact version or run
-`./scripts/update-ios-sdk.py <version>` locally. Review the three static ZIP URLs
+`uv run scripts/update-ios-sdk.py <version>` locally. Review the three static ZIP URLs
 and checksums in `Package.swift`.
 
 ### Publishing
