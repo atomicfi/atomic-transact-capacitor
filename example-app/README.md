@@ -4,17 +4,17 @@ This is an example app demonstrating the integration of the `@atomicfi/transact-
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+)
-- [Xcode](https://developer.apple.com/xcode/) (for iOS)
+- [Node.js](https://nodejs.org/) 22.12 or later. The repository’s [`.nvmrc`](../.nvmrc) pins a compatible version.
+- [Xcode](https://developer.apple.com/xcode/) (includes Swift Package Manager for iOS dependencies)
 - [Android Studio](https://developer.android.com/studio) (for Android)
-- [CocoaPods](https://cocoapods.org/) (for iOS dependencies)
 
 ## Quick Start
 
 From the `example-app/` directory:
 
 ```bash
-npm install
+npm --prefix .. ci
+npm ci
 
 # Build everything and run on iOS
 npm run ios
@@ -49,7 +49,7 @@ If you prefer to run the steps individually:
 From the repository root:
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
@@ -57,7 +57,7 @@ npm run build
 
 ```bash
 cd example-app
-npm install
+npm ci
 ```
 
 ### 3. Build and Sync
@@ -130,4 +130,4 @@ To test the actual flows, you'll need:
 1. **Plugin not found** - Make sure you ran `npm run build:plugin` or `npm run build` from the repository root, then `npm run sync`
 2. **Config error on launch** - Check Xcode/Android Studio console for detailed decoding errors
 3. **Web assets not updating** - Run `npm run build:ios` (or `build:android`) to rebuild and sync in one step
-4. **CocoaPods issues** - Try `cd ios/App && pod install --repo-update`
+4. **iOS package resolution issues** - Run `npx cap sync ios`, then choose File → Packages → Resolve Package Versions in Xcode.

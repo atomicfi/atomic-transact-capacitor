@@ -1,13 +1,27 @@
 # @atomicfi/transact-capacitor
 
-Capactior plugin to use native sdks from Atomic
+Use the native Atomic Transact SDKs in a Capacitor app.
 
 ## Install
+
+Requires Capacitor 8 or later. On iOS, the plugin requires Swift Package Manager (SwiftPM).
+If your iOS project uses CocoaPods, [migrate it](#migrate-from-cocoapods) before upgrading.
 
 ```bash
 npm install @atomicfi/transact-capacitor
 npx cap sync
 ```
+
+SwiftPM downloads the three static iOS frameworks from Atomic’s GitHub release when Xcode resolves packages.
+
+## Migrate from CocoaPods
+
+Version `1.3.0` is the last release with CocoaPods support. Upgrading Capacitor alone does not migrate an existing iOS project.
+
+1. Back up your project and check that all your plugins support SwiftPM.
+2. From the app root, run `npx cap spm-migration-assistant` and review any warnings.
+3. Run `npx cap open ios`. In the app project’s **Package Dependencies**, choose **+** → **Add Local** and add `ios/App/CapApp-SPM` to the app target. See [Capacitor’s manual migration steps](https://capacitorjs.com/docs/ios/spm) for details.
+4. Install the updated plugin with `npm install @atomicfi/transact-capacitor@latest`, run `npx cap sync ios`, then build the app in Xcode.
 
 ## API
 

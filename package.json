@@ -10,11 +10,9 @@
     "android/src/main/",
     "android/build.gradle",
     "dist/",
-    "ios/frameworks",
     "ios/Sources",
     "ios/Tests",
-    "Package.swift",
-    "AtomicfiTransactCapacitor.podspec"
+    "Package.swift"
   ],
   "author": "atomicfi",
   "license": "SEE LICENSE IN LICENSE",

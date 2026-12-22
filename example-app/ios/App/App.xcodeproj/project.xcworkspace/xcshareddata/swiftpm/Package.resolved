@@ -1,15 +1,6 @@
 {
-  "originHash" : "614f1b5b6c1cb725c80662a83a4c7e1ad70eb00768da09ddd4199fbba8c82235",
+  "originHash" : "f0addb5290d7e97f11547e5449a909975605bec3f7a1101696858c7b29231711",
   "pins" : [
-    {
-      "identity" : "atomic-transact-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/atomicfi/atomic-transact-ios.git",
-      "state" : {
-        "revision" : "13db135284ffc0c5f03f4e882aad7362453422ba",
-        "version" : "3.38.0"
-      }
-    },
     {
       "identity" : "capacitor-swift-pm",
       "kind" : "remoteSourceControl",

@@ -2,8 +2,9 @@
 include ':capacitor-android'
 project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')
 
+
 include ':atomicfi-transact-capacitor'
-project(':atomicfi-transact-capacitor').projectDir = new File('../../android')
+project(':atomicfi-transact-capacitor').projectDir = new File('../node_modules/@atomicfi/transact-capacitor/android')
 
 include ':capacitor-app'
 project(':capacitor-app').projectDir = new File('../node_modules/@capacitor/app/android')
