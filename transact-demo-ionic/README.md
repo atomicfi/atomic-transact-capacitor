@@ -4,16 +4,16 @@ A small [Ionic React](https://ionicframework.com/) + [Vite](https://vitejs.dev/)
 that demonstrates the [`@atomicfi/transact-capacitor`](../) plugin on web, iOS, and
 Android.
 
-It depends on the plugin in this repo directly (`"@atomicfi/transact-capacitor": "file:.."`),
-so the plugin must be built before the demo can resolve it. The `ios` and `android`
-scripts below rebuild the plugin automatically; for web you build it once (see
-[Setup](#setup)).
+The demo installs a copy of the local plugin (`file:..`) so that Capacitor 9 can rewrite
+its Swift package dependencies during sync without editing the repository’s `Package.swift`.
+The `ios` and `android` scripts rebuild the plugin automatically. For web, build it once
+during [setup](#setup).
 
 ## Prerequisites
 
-- **Node.js 20+** and **npm**
+- **Node.js 24.15+** and **npm**. Use the version in the repository’s [`.nvmrc`](../.nvmrc).
 - **iOS:** macOS with **Xcode** (and an iOS Simulator). No CocoaPods needed — the iOS
-  project uses Swift Package Manager.
+  project uses Swift Package Manager and targets iOS 16 or later.
 - **Android:** **Android Studio** with an SDK and an emulator (or a connected device).
 
 ## Setup
@@ -21,12 +21,13 @@ scripts below rebuild the plugin automatically; for web you build it once (see
 From this directory:
 
 ```bash
-npm install
-npm run build:plugin   # builds ../ (the plugin) so its dist/ is available
+npm --prefix .. ci
+npm ci --legacy-peer-deps
+npm run build:plugin
 ```
 
-`build:plugin` runs `npm run build` in the repo root. Re-run it whenever you change the
-plugin source. (The `ios` / `android` scripts do this for you.)
+`build:plugin` builds the plugin and reinstalls its npm tarball in the demo.
+Re-run it whenever you change the plugin source. (The `ios` / `android` scripts do this for you.)
 
 ## Run
 

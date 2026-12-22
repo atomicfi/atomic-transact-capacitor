@@ -10,7 +10,7 @@
     "test.e2e": "cypress run",
     "test.unit": "vitest",
     "lint": "eslint",
-    "build:plugin": "cd .. && npm run build",
+    "build:plugin": "npm --prefix .. run build && npm install --no-save --legacy-peer-deps ./node_modules/$(npm pack .. --silent --ignore-scripts --pack-destination node_modules)",
     "sync": "npx cap sync",
     "build:ios": "npm run build && npx cap sync ios",
     "build:android": "npm run build && npx cap sync android",

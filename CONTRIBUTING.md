@@ -67,6 +67,12 @@ Check formatting and code quality, autoformat/autofix if possible.
 
 This template is integrated with ESLint, Prettier, and SwiftLint. Using these tools is completely optional, but the [Capacitor Community](https://github.com/capacitor-community/) strives to have consistent code style and structure for easier cooperation.
 
+### Updating the iOS SDK
+
+Run the **Update iOS SDK** workflow with the published Transact version or run
+`./scripts/update-ios-sdk.py <version>` locally. Review the three static ZIP URLs
+and checksums in `Package.swift`.
+
 ### Publishing
 
 There is a `prepublishOnly` hook in `package.json` which prepares the plugin before publishing, so all you need to do is run:

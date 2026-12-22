@@ -1,15 +1,6 @@
 {
   "pins" : [
     {
-      "identity" : "atomic-transact-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/atomicfi/atomic-transact-ios.git",
-      "state" : {
-        "revision" : "350fc2b4f79f7b45e454fe2a75de4c409827abdf",
-        "version" : "3.39.0"
-      }
-    },
-    {
       "identity" : "capacitor-swift-pm",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ionic-team/capacitor-swift-pm.git",
